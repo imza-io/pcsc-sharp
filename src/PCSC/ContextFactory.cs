@@ -7,7 +7,9 @@ namespace PCSC
     /// </summary>
     public class ContextFactory : IContextFactory
     {
+#pragma warning disable IDE1006 // Naming Styles
         private static readonly Lazy<IContextFactory> _instance = new Lazy<IContextFactory>(() => new ContextFactory());
+#pragma warning restore IDE1006 // Naming Styles
 
         /// <summary>
         /// Default factory instance.

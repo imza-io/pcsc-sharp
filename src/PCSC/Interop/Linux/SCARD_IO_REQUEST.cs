@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 
 namespace PCSC.Interop.Linux
@@ -10,7 +10,11 @@ namespace PCSC.Interop.Linux
             dwProtocol = IntPtr.Zero;
         }
 
+#pragma warning disable IDE1006 // Naming Styles
         internal IntPtr dwProtocol; // Protocol identifier
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         internal IntPtr cbPciLength; // Protocol Control Inf Length
+#pragma warning restore IDE1006 // Naming Styles
     }
 }

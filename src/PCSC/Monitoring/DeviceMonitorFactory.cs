@@ -7,10 +7,14 @@ namespace PCSC.Monitoring
     /// </summary>
     public sealed class DeviceMonitorFactory : IDeviceMonitorFactory
     {
+#pragma warning disable IDE1006 // Naming Styles
         private static readonly Lazy<IDeviceMonitorFactory> _instance =
+#pragma warning restore IDE1006 // Naming Styles
             new Lazy<IDeviceMonitorFactory>(() => new DeviceMonitorFactory(ContextFactory.Instance));
 
+#pragma warning disable IDE1006 // Naming Styles
         private readonly IContextFactory _contextFactory;
+#pragma warning restore IDE1006 // Naming Styles
 
         /// <summary>
         /// Default factory instance. Uses <see cref="ContextFactory.Instance"/> for context creation.

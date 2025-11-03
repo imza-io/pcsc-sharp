@@ -20,12 +20,18 @@ namespace PCSC.Monitoring
             public volatile bool CancelRequested;
         }
 
+#pragma warning disable IDE1006 // Naming Styles
         private readonly object _gate = new object();
+#pragma warning restore IDE1006 // Naming Styles
 
         private static int _monitorCount;
 
+#pragma warning disable IDE1006 // Naming Styles
         private readonly ISCardContext _context;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly bool _releaseContextOnDispose;
+#pragma warning restore IDE1006 // Naming Styles
 
         private Monitor _monitor;
         private volatile bool _isDisposed;

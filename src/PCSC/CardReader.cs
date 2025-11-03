@@ -8,8 +8,12 @@ namespace PCSC
     /// <inheritdoc />
     public class CardReader : ICardReader
     {
+#pragma warning disable IDE1006 // Naming Styles
         private readonly ISCardApi _api;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly bool _isOwner;
+#pragma warning restore IDE1006 // Naming Styles
         private bool _disposed;
 
         /// <inheritdoc />

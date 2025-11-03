@@ -9,8 +9,12 @@ namespace PCSC
     /// <inheritdoc />
     public class CardHandle : ICardHandle
     {
+#pragma warning disable IDE1006 // Naming Styles
         private readonly ISCardApi _api;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly ISCardContext _context;
+#pragma warning restore IDE1006 // Naming Styles
         private bool _disposed;
 
         /// <inheritdoc />

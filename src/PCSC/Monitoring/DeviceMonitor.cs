@@ -12,10 +12,18 @@ namespace PCSC.Monitoring
     {
         private static int _instanceCounter;
 
+#pragma warning disable IDE1006 // Naming Styles
         private readonly IContextFactory _contextFactory;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly SCardScope _scope;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly string _instanceName;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly object _gate = new object();
+#pragma warning restore IDE1006 // Naming Styles
 
         private bool _isDisposed;
         private Thread _thread;

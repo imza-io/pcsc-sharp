@@ -7,8 +7,12 @@ namespace PCSC
     /// </summary>
     public sealed class ReaderStatus
     {
+#pragma warning disable IDE1006 // Naming Styles
         private readonly byte[] _atr;
+#pragma warning restore IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // Naming Styles
         private readonly string[] _readerNames;
+#pragma warning restore IDE1006 // Naming Styles
 
         /// <summary>
         /// A bit mask that represents the reader status

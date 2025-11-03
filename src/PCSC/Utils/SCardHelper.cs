@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 
@@ -27,13 +28,16 @@ namespace PCSC.Utils
         /// <typeparam name="T">attribute type</typeparam>
         /// <param name="attr">attribute</param>
         /// <returns>If available: a description string of the specified attribute. Otherwise null.</returns>
-        private static string GetAttrDesc<T>(T attr) {
-            var fieldinf = attr
-                .GetType()
-                .GetField(attr.ToString());
+#pragma warning disable IDE1006 // Naming Styles
+        private static string GetAttrDesc<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] T>(T attr)
+#pragma warning restore IDE1006 // Naming Styles
+        {
+            var type = typeof(T); // Use typeof(T) instead of attr.GetType()
+            var fieldinf = type.GetField(attr.ToString(), System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
 
-            try {
-                var attributes = (DescriptionAttribute[]) fieldinf
+            try
+            {
+                var attributes = (DescriptionAttribute[])fieldinf
                     .GetCustomAttributes(
                         typeof(DescriptionAttribute),
                         false);
@@ -41,7 +45,9 @@ namespace PCSC.Utils
                 return (attributes.Length > 0)
                     ? attributes[0].Description
                     : attr.ToString();
-            } catch {
+            }
+            catch
+            {
                 return "Error code: " + attr;
             }
         }

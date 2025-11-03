@@ -10,7 +10,9 @@ namespace PCSC
     /// <remarks>Each thread of an application shall use its own SCardContext.</remarks>
     public class SCardContext : ISCardContext
     {
+#pragma warning disable IDE1006 // Naming Styles
         private readonly ISCardApi _api;
+#pragma warning restore IDE1006 // Naming Styles
         private SCardScope _lastScope;
         private IntPtr _contextPtr;
 
@@ -44,14 +46,17 @@ namespace PCSC
         /// <summary>Infinite timeout.</summary>
         /// <value>0xFFFFFFFF</value>
         // ReSharper disable once InconsistentNaming
-        public static IntPtr INFINITE {
-            get {
+        public static IntPtr INFINITE
+        {
+            get
+            {
                 // Hack to avoid Overflow exception on Windows 7 32bit
-                if (Marshal.SizeOf(typeof(IntPtr)) == 4) {
-                    return unchecked((IntPtr) (int) 0xFFFFFFFF);
+                if (Marshal.SizeOf<IntPtr>() == 4)
+                {
+                    return unchecked((IntPtr)(int)0xFFFFFFFF);
                 }
 
-                return unchecked((IntPtr) 0xFFFFFFFF);
+                return unchecked((IntPtr)0xFFFFFFFF);
             }
         }
 
@@ -155,7 +160,9 @@ namespace PCSC
         /// <summary>Disposes a PC/SC application context.</summary>
         /// <param name="disposing">Ignored. If an application context to the PC/SC Resource Manager has been established it will call the <see cref="Release()" /> method.</param>
         protected virtual void Dispose(bool disposing) {
-            if (_contextPtr == IntPtr.Zero) return;
+            if (_contextPtr == IntPtr.Zero) {
+                return;
+            }
 
             try {
                 // free unmanaged resources in order to avoid memleeks.

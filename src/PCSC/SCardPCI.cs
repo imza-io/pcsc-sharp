@@ -6,6 +6,7 @@ using PCSC.Interop;
 using SCARD_IO_REQUEST_WINDOWS = PCSC.Interop.Windows.SCARD_IO_REQUEST;
 using SCARD_IO_REQUEST_UNIX = PCSC.Interop.Linux.SCARD_IO_REQUEST;
 using SCARD_IO_REQUEST_MACOSX = PCSC.Interop.MacOSX.SCARD_IO_REQUEST;
+using System.Diagnostics.CodeAnalysis;
 
 namespace PCSC
 {
@@ -67,6 +68,7 @@ namespace PCSC
         ///     </list>
         /// </param>
         /// <param name="bufLength">Size of this structure in bytes.</param>
+        [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
         public SCardPCI(SCardProtocol protocol, int bufLength)
             : this() {
             if (bufLength < 0) {
@@ -128,6 +130,7 @@ namespace PCSC
         ///     </list>
         /// </param>
         /// <param name="pciData">User data.</param>
+        [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
         public SCardPCI(SCardProtocol protocol, byte[] pciData)
             : this(protocol, pciData.Length) {
             if (pciData == null) {
@@ -173,6 +176,7 @@ namespace PCSC
         /// </value>
         [Description("Protocol identifier")]
         public SCardProtocol Protocol {
+            [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
             get {
                 if (MemoryPtr != IntPtr.Zero) {
                     UpdateIoRequestHeader();
@@ -194,6 +198,7 @@ namespace PCSC
         /// <summary>Size of this structure in bytes.</summary>
         [Description("Protocol Control Inf Length")]
         public int PciLength {
+            [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
             get {
                 if (MemoryPtr != IntPtr.Zero) {
                     UpdateIoRequestHeader();
@@ -212,6 +217,7 @@ namespace PCSC
             }
         }
 
+        [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
         private void UpdateIoRequestHeader() {
             switch (Platform.Type) {
                 case PlatformType.Windows:
@@ -237,6 +243,7 @@ namespace PCSC
         /// <summary>User data.</summary>
         [Description("PCI data")]
         public byte[] Data {
+            [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
             get {
                 byte[] data = null;
 
@@ -288,6 +295,7 @@ namespace PCSC
         }
 
         private IntPtr BufferStartAddr {
+            [RequiresDynamicCode("This constructor uses dynamic code generation for PCI structures.")]
             get {
                 switch (Platform.Type) {
                     case PlatformType.Windows:
