@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0</TargetFrameworks>
+    <TargetFrameworks>net10.0</TargetFrameworks>
     <Description>Reactive extensions for PC/SC. Observables from smart card monitor events.</Description>
     <PackageTags>pcsc rx</PackageTags>
   </PropertyGroup>
